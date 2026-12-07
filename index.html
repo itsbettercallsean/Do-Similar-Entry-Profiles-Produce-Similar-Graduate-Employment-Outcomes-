@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do Similar Entry Profiles Produce Similar Graduate Employment Outcomes?</title>
+  <meta name="description" content="A comparison of Computer Science entry profiles and graduate employment outcomes at three Scottish universities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17252b;
+      --muted: #59696d;
+      --paper: #f5f3ed;
+      --white: #fffefa;
+      --accent: #b64d35;
+      --accent-dark: #853522;
+      --line: #d9ddd6;
+      --soft: #e9eee8;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; line-height: 1.65; }
+    a { color: inherit; }
+    .topbar { border-bottom: 1px solid var(--line); background: var(--paper); }
+    .topbar-inner { max-width: var(--max); margin: auto; padding: 17px 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    nav { display: flex; gap: 24px; font-size: .82rem; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--accent); }
+    .hero { background: var(--ink); color: var(--white); padding: 92px 28px 82px; }
+    .hero-inner { max-width: var(--max); margin: auto; }
+    .eyebrow { color: #e9a18d; text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; font-weight: 700; margin: 0 0 20px; }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.12; }
+    h1 { font-size: clamp(2.6rem, 6vw, 5.1rem); max-width: 900px; margin: 0; letter-spacing: -.035em; }
+    .hero-deck { color: #d4ddda; max-width: 690px; font-size: 1.12rem; margin: 28px 0 0; }
+    .hero-meta { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 42px; color: #b9c6c2; font-size: .78rem; text-transform: uppercase; letter-spacing: .09em; }
+    main { max-width: var(--max); margin: auto; padding: 0 28px 80px; }
+    .intro { display: grid; grid-template-columns: 1.35fr .65fr; gap: 65px; padding: 68px 0 58px; border-bottom: 1px solid var(--line); }
+    .intro h2 { font-size: 2.2rem; margin: 0 0 18px; }
+    .intro p { color: var(--muted); margin: 0 0 14px; }
+    .question-card { background: var(--soft); padding: 27px; border-left: 4px solid var(--accent); align-self: start; }
+    .question-card .small-label { font-size: .7rem; color: var(--accent-dark); font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .question-card p { font-family: 'Playfair Display', Georgia, serif; color: var(--ink); font-size: 1.35rem; line-height: 1.35; margin: 12px 0 0; }
+    .section { padding: 62px 0; border-bottom: 1px solid var(--line); }
+    .section-kicker { color: var(--accent); text-transform: uppercase; font-size: .72rem; font-weight: 700; letter-spacing: .15em; margin: 0 0 10px; }
+    .section h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 16px; }
+    .section-lead { color: var(--muted); max-width: 760px; margin: 0 0 28px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 30px 0 0; }
+    .stat { background: var(--white); border: 1px solid var(--line); padding: 24px; }
+    .stat .number { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 2.8rem; line-height: 1; color: var(--accent-dark); }
+    .stat .label { display: block; margin-top: 12px; color: var(--muted); font-size: .88rem; }
+    .visual { background: var(--white); border: 1px solid var(--line); padding: 20px; margin: 28px 0 0; }
+    .visual-heading { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; margin-bottom: 12px; }
+    .visual-heading h3 { font-size: 1.35rem; margin: 0; }
+    .visual-heading span { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+    .embed-placeholder { width: 100%; min-height: 360px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px; background: #edf0eb; border: 1px dashed #aab6ae; color: #65736c; }
+    .embed-placeholder strong { display: block; color: var(--ink); font-size: .95rem; margin-bottom: 7px; }
+    .embed-placeholder code { display: block; font-size: .78rem; margin-top: 10px; color: var(--accent-dark); }
+    .visual iframe { display: block; width: 100%; border: 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .uni-card { background: var(--white); border: 1px solid var(--line); padding: 25px; }
+    .uni-card h3 { margin: 0 0 12px; font-size: 1.45rem; }
+    .uni-card p { color: var(--muted); font-size: .92rem; margin: 0; }
+    .data-table-wrap { overflow-x: auto; margin-top: 24px; }
+    table { border-collapse: collapse; width: 100%; background: var(--white); font-size: .9rem; }
+    th, td { padding: 15px 17px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { background: var(--ink); color: white; font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    .note { color: var(--muted); font-size: .82rem; margin-top: 13px; }
+    .method { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+    .method h3 { font-size: 1.35rem; margin: 0 0 10px; }
+    .method p, .method li { color: var(--muted); font-size: .91rem; }
+    .method ul { padding-left: 19px; }
+    .footer { background: var(--ink); color: #cbd5d1; padding: 34px 28px; }
+    .footer-inner { max-width: var(--max); margin: auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: .78rem; }
+    @media (max-width: 760px) {
+      .topbar-inner { align-items: flex-start; flex-direction: column; }
+      nav { flex-wrap: wrap; gap: 14px; }
+      .hero { padding: 65px 22px; }
+      main { padding-left: 22px; padding-right: 22px; }
+      .intro, .method, .two-col { grid-template-columns: 1fr; gap: 24px; }
+      .intro { padding: 48px 0; }
+      .stats { grid-template-columns: 1fr; }
+      .visual { padding: 12px; }
+      .embed-placeholder { min-height: 260px; }
+      .visual-heading { display: block; }
+      .visual-heading span { display: block; margin-top: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Data journalism · Higher education</div>
+      <nav aria-label="Main navigation">
+        <a href="#question">The question</a>
+        <a href="#entry">Entry profiles</a>
+        <a href="#employment">Employment</a>
+        <a href="#method">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Scottish universities · Computer Science</p>
+      <h1>Do Similar Entry Profiles Produce Similar Graduate Employment Outcomes?</h1>
+      <p class="hero-deck">A comparison of entry tariff information and graduate employment outcomes at the universities of Edinburgh, Glasgow and Strathclyde.</p>
+      <div class="hero-meta">
+        <span>Three universities</span>
+        <span>Computer Science courses</span>
+        <span>Discover Uni data</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="intro" id="question">
+      <div>
+        <p class="section-kicker">The question</p>
+        <h2>Does a stronger entry profile lead to better employment outcomes?</h2>
+        <p>University rankings and entry requirements are often used to compare courses. However, they do not necessarily show what happens after students graduate.</p>
+        <p>This comparison looks at Computer Science courses at three Scottish universities, examining the relationship between the entry tariff information reported for each course and the proportion of graduates recorded in professional or managerial employment.</p>
+        <p>The figures offer a snapshot of these courses. Differences in reporting periods and the number of responses need to be considered when comparing the results.</p>
+      </div>
+      <aside class="question-card">
+        <span class="small-label">The central question</span>
+        <p>Do courses with higher reported entry tariffs also report stronger graduate employment outcomes?</p>
+      </aside>
+    </section>
+
+    <section class="section" id="entry">
+      <p class="section-kicker">01 / Entry profiles</p>
+      <h2>What do students bring into each course?</h2>
+      <p class="section-lead">The dataset reports tariff information for students entering each course. The figures below are the reported total tariff values, rather than average UCAS entry scores.</p>
+      <div class="stats">
+        <div class="stat"><span class="number">91</span><span class="label">Edinburgh · Total Tariff</span></div>
+        <div class="stat"><span class="number">78</span><span class="label">Glasgow · Total Tariff</span></div>
+        <div class="stat"><span class="number">98</span><span class="label">Strathclyde · Total Tariff</span></div>
+      </div>
+      <div class="visual">
+        <div class="visual-heading"><h3>Entry tariff comparison</h3><span>Embed visualisation 01</span></div>
+        <!-- Replace the placeholder below with your Datawrapper or Flourish iframe. -->
+        <div class="embed-placeholder"><div><strong>Entry tariff visualisation goes here</strong>Paste your Datawrapper or Flourish iframe code in this space.<code>Replace this placeholder div with your &lt;iframe&gt;...</code></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="employment">
+      <p class="section-kicker">02 / Graduate outcomes</p>
+      <h2>Where do graduates go after university?</h2>
+      <p class="section-lead">The PROFMAN field records the proportion classified in professional or managerial employment in the selected course data.</p>
+      <div class="stats">
+        <div class="stat"><span class="number">95%</span><span class="label">Edinburgh · PROFMAN</span></div>
+        <div class="stat"><span class="number">85%</span><span class="label">Glasgow · PROFMAN</span></div>
+        <div class="stat"><span class="number">80%</span><span class="label">Strathclyde · PROFMAN</span></div>
+      </div>
+      <div class="visual">
+        <div class="visual-heading"><h3>Graduate employment outcomes</h3><span>Embed visualisation 02</span></div>
+        <!-- Replace the placeholder below with your Datawrapper or Flourish iframe. -->
+        <div class="embed-placeholder"><div><strong>Graduate employment visualisation goes here</strong>Paste your Datawrapper or Flourish iframe code in this space.<code>Replace this placeholder div with your &lt;iframe&gt;...</code></div></div>
+      </div>
+      <div class="visual">
+        <div class="visual-heading"><h3>Entry profile and employment: putting the figures together</h3><span>Embed visualisation 03</span></div>
+        <!-- Replace the placeholder below with your Datawrapper or Flourish iframe. -->
+        <div class="embed-placeholder"><div><strong>Main comparison visualisation goes here</strong>Use this space for your scatter plot or combined comparison.<code>Replace this placeholder div with your &lt;iframe&gt;...</code></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="universities">
+      <p class="section-kicker">03 / The comparison</p>
+      <h2>Three courses, three sets of figures</h2>
+      <p class="section-lead">The figures below provide a simple overview of the selected courses. They should be read alongside the reporting information and sample sizes.</p>
+      <div class="data-table-wrap">
+        <table>
+          <thead><tr><th>University</th><th>Total Tariff</th><th>PROFMAN</th><th>Employment data year</th><th>Response rate</th></tr></thead>
+          <tbody>
+            <tr><td>Edinburgh</td><td>91</td><td>95%</td><td>2023–24</td><td>55%</td></tr>
+            <tr><td>Glasgow</td><td>78</td><td>85%</td><td>2023–24</td><td>55%</td></tr>
+            <tr><td>Strathclyde</td><td>98</td><td>80%</td><td>2022–24</td><td>52%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Strathclyde's employment data covers a different aggregation period from Edinburgh and Glasgow. The tariff and employment measures also describe different student groups and should not be treated as a direct measure of individual student outcomes.</p>
+    </section>
+
+    <section class="section" id="method">
+      <p class="section-kicker">04 / Methodology</p>
+      <h2>How the comparison was put together</h2>
+      <div class="method">
+        <div>
+          <h3>Data and selection</h3>
+          <p>The comparison uses course-level information from the Discover Uni dataset for Computer Science courses at the universities of Edinburgh, Glasgow and Strathclyde.</p>
+          <p>The selected records include tariff distributions and graduate job-type information. The reported values are presented as supplied in the dataset.</p>
+        </div>
+        <div>
+          <h3>Limitations</h3>
+          <ul>
+            <li>The comparison covers three universities and should not be taken as representative of every UK Computer Science course.</li>
+            <li>Employment reporting periods differ, particularly for Strathclyde.</li>
+            <li>Response rates and sample sizes vary between courses.</li>
+            <li>Professional or managerial employment is not a complete measure of graduate success or job quality.</li>
+            <li>Tariff totals should not be interpreted as average entry grades or advertised entry requirements.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note"><strong>Source:</strong> Discover Uni / HESA course-level data. Add the dataset link, download date and any further source details here before publication.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Do Similar Entry Profiles Produce Similar Graduate Employment Outcomes?</span>
+      <span>Data journalism project · 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
