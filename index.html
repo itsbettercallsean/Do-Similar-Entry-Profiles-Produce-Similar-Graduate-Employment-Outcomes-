@@ -48,6 +48,14 @@ h1 {
     text-align: center;
     margin: 0 0 24px;
 }
+.header-image {
+    display: block;
+    width: 75%;
+    max-width: 900px;
+    height: auto;
+    margin: 24px auto 30px;
+    border-radius: 5px;
+}
 .standfirst {
     max-width: 900px;
     margin: 0 auto 18px;
@@ -64,52 +72,6 @@ h1 {
 }
 .introduction p { margin: 12px 0; }
 
-/* MAP */
-.map-container {
-    position: relative;
-    width: 100%;
-    margin: 0;
-    line-height: 0;
-    background: var(--green-dark);
-}
-.map-image { display: block; width: 100%; height: auto; }
-.university-marker {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    width: 27px;
-    height: 27px;
-    border: 4px solid var(--cream);
-    border-radius: 50%;
-    background: var(--green-dark);
-    box-shadow: 0 3px 12px #0009;
-    cursor: pointer;
-    z-index: 2;
-    transition: transform .2s ease, width .2s ease, height .2s ease;
-}
-.university-marker:hover { transform: translate(-50%, -50%) scale(1.2); }
-.university-marker.active {
-    width: 39px;
-    height: 39px;
-    background: #b5c9ad;
-    border-color: #fffefa;
-    z-index: 5;
-}
-.marker-label {
-    position: absolute;
-    right: calc(100% + 11px);
-    top: 50%;
-    transform: translateY(-50%);
-    width: max-content;
-    max-width: 230px;
-    color: #fffefa;
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.2;
-    white-space: nowrap;
-    text-shadow: 0 2px 5px #17251f, 1px 1px 2px #17251f;
-    pointer-events: none;
-}
-
 /* CONTENT */
 .content-area {
     background: var(--green-pale);
@@ -117,18 +79,6 @@ h1 {
     padding: 45px 30px 65px;
 }
 .content-inner { max-width: 1100px; margin: 0 auto; }
-.map-instruction { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
-.university-description {
-    display: none;
-    background: var(--white);
-    padding: 25px 28px;
-    margin: 0 0 35px;
-    border-left: 5px solid var(--green);
-    box-shadow: 0 3px 14px #263d3510;
-}
-.university-description.visible { display: block; animation: fadeIn .35s ease; }
-.university-description h2 { color: var(--green-dark); margin: 0 0 10px; font-size: 29px; }
-.university-description p { color: var(--muted); margin: 0; }
 .section-intro { padding: 15px 0 26px; }
 .section-intro h2 { color: var(--green-dark); font-size: 34px; margin: 0 0 12px; }
 .section-intro p { color: var(--muted); max-width: 850px; margin: 0; }
@@ -186,10 +136,8 @@ footer {
     .opening { padding-top: 28px; }
     .intro-content { padding: 0 18px 25px; }
     .standfirst { font-size: 19px; }
+    .header-image { width: 100%; margin: 18px auto 24px; }
     .content-area { padding: 30px 18px 45px; }
-    .marker-label { font-size: 12px; max-width: 130px; white-space: normal; }
-    .university-marker { width: 21px; height: 21px; border-width: 3px; }
-    .university-marker.active { width: 31px; height: 31px; }
     .visualisation-block { padding: 12px; }
     .embed-placeholder { min-height: 250px; }
 }
@@ -201,43 +149,20 @@ footer {
 <header class="opening">
     <div class="intro-content">
         <h1>Do Similar Entry Profiles Produce Similar Graduate Employment Outcomes?</h1>
+        <img src="header4.jpg" alt="Header image illustrating the university comparison" class="header-image">
         <p class="standfirst">A comparison of Computer Science courses at three Scottish universities.</p>
         <div class="introduction">
             <p>University rankings are widely used by prospective students to compare institutions, but they do not necessarily show what happens after graduation. This project examines whether Computer Science courses with similar entry profiles achieve similar graduate employment outcomes.</p>
-            <p>The comparison focuses on the University of Edinburgh, the University of Glasgow and the University of Strathclyde. Select a marker on the map to explore each university and view the data.</p>
+            <p>The comparison focuses on the University of Edinburgh, the University of Glasgow and the University of Strathclyde. The sections below present the available entry profile and graduate employment data for each university.</p>
         </div>
-    </div>
-
-    <!-- SCOTLAND MAP: keep scotland-map4.png in the same repository folder as this HTML file -->
-    <div class="map-container">
-        <img src="scotland-map4.png" alt="Map of Scotland showing the locations of the three universities" class="map-image">
-
-        <button class="university-marker" style="left: 62%; top: 76%;" data-university="edinburgh" data-title="University of Edinburgh" data-description="The University of Edinburgh's Computer Science course is included as one of the three courses in this comparison." aria-label="Show University of Edinburgh information" aria-pressed="false">
-            <span class="marker-label">University of Edinburgh</span>
-        </button>
-
-        <button class="university-marker" style="left: 47%; top: 75%;" data-university="glasgow" data-title="University of Glasgow" data-description="The University of Glasgow's Computer Science course is included to compare its entry profile and graduate employment figures with the other universities." aria-label="Show University of Glasgow information" aria-pressed="false">
-            <span class="marker-label">University of Glasgow</span>
-        </button>
-
-        <button class="university-marker" style="left: 50%; top: 79%;" data-university="strathclyde" data-title="University of Strathclyde" data-description="The University of Strathclyde's Computer Science course provides a further point of comparison with Edinburgh and Glasgow." aria-label="Show University of Strathclyde information" aria-pressed="false">
-            <span class="marker-label">University of Strathclyde</span>
-        </button>
     </div>
 </header>
 
 <main class="content-area">
     <div class="content-inner">
-        <p class="map-instruction">Select a university marker to view its section.</p>
-
-        <div class="university-description" id="university-description" aria-live="polite">
-            <h2 id="description-title"></h2>
-            <p id="description-text"></p>
-        </div>
-
         <div class="section-intro">
             <h2>Comparing entry profiles and employment</h2>
-            <p>The sections below provide space for the data visualisations used to compare entry tariff information with graduate employment outcomes. Select a university on the map to open its section.</p>
+            <p>The sections below provide space for the data visualisations used to compare entry tariff information with graduate employment outcomes.</p>
         </div>
 
         <!-- UNIVERSITY OF EDINBURGH -->
@@ -306,30 +231,9 @@ footer {
 <footer>202214729</footer>
 
 <script>
-const markers = document.querySelectorAll('.university-marker');
-const description = document.getElementById('university-description');
-const descriptionTitle = document.getElementById('description-title');
-const descriptionText = document.getElementById('description-text');
-const sections = document.querySelectorAll('.university-section');
-
-markers.forEach(marker => {
-    marker.addEventListener('click', () => {
-        markers.forEach(item => {
-            item.classList.remove('active');
-            item.setAttribute('aria-pressed', 'false');
-        });
-        marker.classList.add('active');
-        marker.setAttribute('aria-pressed', 'true');
-        descriptionTitle.textContent = marker.dataset.title;
-        descriptionText.textContent = marker.dataset.description;
-        description.classList.add('visible');
-        sections.forEach(section => section.classList.remove('visible'));
-        const selectedSection = document.getElementById(marker.dataset.university);
-        if (selectedSection) {
-            selectedSection.classList.add('visible');
-            selectedSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-    });
+// Display all university sections without requiring map-marker selection.
+document.querySelectorAll('.university-section').forEach(section => {
+    section.classList.add('visible');
 });
 </script>
 </body>
