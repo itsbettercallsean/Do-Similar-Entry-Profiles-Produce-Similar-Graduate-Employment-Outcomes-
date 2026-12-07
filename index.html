@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Do Similar Entry Profiles Produce Similar Graduate Employment Outcomes?</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root {
     --green-dark: #263d35;
@@ -18,8 +20,11 @@
     --line: #cbd5c9;
     --white: #fffefa;
 }
+
 * { box-sizing: border-box; }
+
 html { scroll-behavior: smooth; }
+
 body {
     margin: 0;
     padding: 0;
@@ -27,20 +32,31 @@ body {
     background: var(--green-dark);
     color: var(--ink);
 }
-h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; }
-p { font-size: 17px; line-height: 1.7; }
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.7;
+}
 
 /* OPENING */
+
 .opening {
     background: var(--green);
     color: var(--cream);
     padding-top: 42px;
 }
+
 .intro-content {
     max-width: 1100px;
     margin: 0 auto;
     padding: 0 30px 38px;
 }
+
 h1 {
     color: var(--cream);
     font-size: clamp(30px, 4vw, 48px);
@@ -48,6 +64,7 @@ h1 {
     text-align: center;
     margin: 0 0 24px;
 }
+
 .header-image {
     display: block;
     width: 75%;
@@ -56,6 +73,7 @@ h1 {
     margin: 24px auto 30px;
     border-radius: 5px;
 }
+
 .standfirst {
     max-width: 900px;
     margin: 0 auto 18px;
@@ -65,62 +83,109 @@ h1 {
     line-height: 1.5;
     text-align: center;
 }
+
 .introduction {
     max-width: 900px;
     margin: 0 auto;
     color: #f0f0e8;
 }
+
 .introduction p { margin: 12px 0; }
 
 /* CONTENT */
+
 .content-area {
     background: var(--green-pale);
     color: var(--ink);
     padding: 45px 30px 65px;
 }
-.content-inner { max-width: 1100px; margin: 0 auto; }
-.section-intro { padding: 15px 0 26px; }
-.section-intro h2 { color: var(--green-dark); font-size: 34px; margin: 0 0 12px; }
-.section-intro p { color: var(--muted); max-width: 850px; margin: 0; }
 
-/* UNIVERSITY SECTIONS AND EMBEDS */
+.content-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-intro {
+    padding: 15px 0 26px;
+}
+
+.section-intro h2 {
+    color: var(--green-dark);
+    font-size: 34px;
+    margin: 0 0 12px;
+}
+
+/* UNIVERSITY SECTIONS */
+
 .university-section {
-    display: none;
     padding: 30px 0 42px;
     border-top: 1px solid var(--line);
 }
-.university-section.visible { display: block; animation: fadeIn .35s ease; }
-.university-section h2 { color: var(--green-dark); margin: 0 0 12px; font-size: 30px; }
-.university-section p { color: var(--muted); }
+
+.university-section h2 {
+    color: var(--green-dark);
+    margin: 0 0 12px;
+    font-size: 30px;
+}
+
+.university-section p {
+    color: var(--muted);
+}
+
 .visualisation-block {
     background: var(--white);
     border: 1px solid var(--line);
     padding: 20px;
     margin: 25px 0 30px;
 }
-.visualisation-block h3 { margin: 0 0 12px; color: var(--green-dark); font-size: 21px; }
-.embed-placeholder {
-    min-height: 330px;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
-    text-align: center;
-    color: var(--muted);
-    background: var(--green-pale);
-    border: 1px dashed #9eae9f;
-    line-height: 1.5;
-}
-.embed-placeholder strong { display: block; color: var(--green-dark); margin-bottom: 7px; }
-.visualisation-block iframe { display: block; width: 100%; border: 0; }
 
-/* SHARED VISUALISATION SPACES */
-.shared-visuals { padding: 38px 0 10px; border-top: 1px solid var(--line); }
-.shared-visuals h2 { color: var(--green-dark); font-size: 32px; margin: 0 0 10px; }
-.shared-visuals > p { color: var(--muted); max-width: 850px; }
+.visualisation-block h3 {
+    margin: 0 0 12px;
+    color: var(--green-dark);
+    font-size: 21px;
+}
+
+.visualisation-block iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+}
+
+/* RESPONSIVE DATAWRAPPER CHARTS */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.chart-container iframe {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    border: 0;
+}
+
+/* NOTES */
+
+.shared-visuals {
+    padding: 38px 0 10px;
+    border-top: 1px solid var(--line);
+}
+
+.shared-visuals h2 {
+    color: var(--green-dark);
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+.shared-visuals p {
+    color: var(--muted);
+    max-width: 900px;
+}
 
 /* FOOTER */
+
 footer {
     background: var(--green-dark);
     color: #d9e1d7;
@@ -128,113 +193,214 @@ footer {
     padding: 22px;
     font-size: 13px;
 }
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+
 @media (max-width: 700px) {
     .opening { padding-top: 28px; }
-    .intro-content { padding: 0 18px 25px; }
+
+    .intro-content {
+        padding: 0 18px 25px;
+    }
+
     .standfirst { font-size: 19px; }
-    .header-image { width: 100%; margin: 18px auto 24px; }
-    .content-area { padding: 30px 18px 45px; }
-    .visualisation-block { padding: 12px; }
-    .embed-placeholder { min-height: 250px; }
+
+    .header-image {
+        width: 100%;
+        margin: 18px auto 24px;
+    }
+
+    .content-area {
+        padding: 30px 18px 45px;
+    }
+
+    .visualisation-block {
+        padding: 12px;
+    }
 }
 </style>
 </head>
+
 <body>
 
 <!-- OPENING AND INTRODUCTION -->
+
 <header class="opening">
     <div class="intro-content">
+
         <h1>Do Similar Entry Profiles Produce Similar Graduate Employment Outcomes?</h1>
-        <img src="header4.jpg" alt="Header image illustrating the university comparison" class="header-image">
-        <p class="standfirst">A comparison of Computer Science courses at three Scottish universities.</p>
+
+        <img src="header4.jpg"
+             alt="Header image illustrating the university comparison"
+             class="header-image">
+
+        <p class="standfirst">
+            A comparison of Computer Science courses at three Scottish universities.
+        </p>
+
         <div class="introduction">
-            <p>University rankings are widely used by prospective students to compare institutions, but they do not necessarily show what happens after graduation. This project examines whether Computer Science courses with similar entry profiles achieve similar graduate employment outcomes.</p>
-            <p>The comparison focuses on the University of Edinburgh, the University of Glasgow and the University of Strathclyde. The sections below present the available entry profile and graduate employment data for each university.</p>
+            <p>
+                University rankings are widely used by prospective students to compare institutions, but they do not necessarily show what happens after graduation. This project examines whether Computer Science courses with similar entry profiles achieve similar graduate employment outcomes.
+            </p>
+
+            <p>
+                The comparison focuses on the University of Edinburgh, the University of Glasgow and the University of Strathclyde. It examines the entry tariff profiles of each course alongside available information about graduate employment.
+            </p>
         </div>
+
     </div>
 </header>
 
+
 <main class="content-area">
-    <div class="content-inner">
-        <div class="section-intro">
-            <h2>Comparing entry profiles and employment</h2>
-            <p>The sections below provide space for the data visualisations used to compare entry tariff information with graduate employment outcomes.</p>
+<div class="content-inner">
+
+    <div class="section-intro">
+        <h2>Comparing entry profiles and employment</h2>
+    </div>
+
+
+    <!-- UNIVERSITY OF EDINBURGH -->
+
+    <section class="university-section" id="edinburgh">
+
+        <h2>University of Edinburgh</h2>
+
+        <p>
+            The entry profile data shows the distribution of students across UCAS tariff bands for the Computer Science course. However, the employment dataset did not provide sufficient information to produce a reliable graduate employment visualisation for Edinburgh. The available figures were therefore excluded from the employment chart comparison.
+        </p>
+
+        <div class="visualisation-block">
+            <h3>Entry profile</h3>
+
+            <div class="chart-container">
+                <iframe title="Edinburgh Entry Profile"
+                        aria-label="Bar Chart"
+                        id="datawrapper-chart-2MCNf"
+                        src="https://datawrapper.dwcdn.net/2MCNf/2/"
+                        scrolling="no"
+                        height="402"
+                        data-external="1">
+                </iframe>
+            </div>
         </div>
 
-        <!-- UNIVERSITY OF EDINBURGH -->
-        <section class="university-section" id="edinburgh">
-            <h2>University of Edinburgh</h2>
-            <p>The published tariff data for this course records a total tariff figure of 91. The graduate employment data reports 95% in professional or managerial occupations. The employment reporting period is 2023–24.</p>
-            <div class="visualisation-block">
-                <h3>Entry profile</h3>
-                <div class="embed-placeholder"><div><strong>Entry profile visualisation</strong>Replace this placeholder with your Datawrapper or Flourish iframe embed code.</div></div>
-            </div>
-            <div class="visualisation-block">
-                <h3>Graduate employment outcomes</h3>
-                <div class="embed-placeholder"><div><strong>Graduate employment visualisation</strong>Replace this placeholder with your Datawrapper or Flourish iframe embed code.</div></div>
-            </div>
-        </section>
+    </section>
 
-        <!-- UNIVERSITY OF GLASGOW -->
-        <section class="university-section" id="glasgow">
-            <h2>University of Glasgow</h2>
-            <p>The published tariff data for this course records a total tariff figure of 78. The graduate employment data reports 85% in professional or managerial occupations. The employment reporting period is 2023–24.</p>
-            <div class="visualisation-block">
-                <h3>Entry profile</h3>
-                <div class="embed-placeholder"><div><strong>Entry profile visualisation</strong>Replace this placeholder with your Datawrapper or Flourish iframe embed code.</div></div>
-            </div>
-            <div class="visualisation-block">
-                <h3>Graduate employment outcomes</h3>
-                <div class="embed-placeholder"><div><strong>Graduate employment visualisation</strong>Replace this placeholder with your Datawrapper or Flourish iframe embed code.</div></div>
-            </div>
-        </section>
 
-        <!-- UNIVERSITY OF STRATHCLYDE -->
-        <section class="university-section" id="strathclyde">
-            <h2>University of Strathclyde</h2>
-            <p>The published tariff data for this course records a total tariff figure of 98. The graduate employment data reports 80% in professional or managerial occupations. The employment reporting period is 2022–24.</p>
-            <div class="visualisation-block">
-                <h3>Entry profile</h3>
-                <div class="embed-placeholder"><div><strong>Entry profile visualisation</strong>Replace this placeholder with your Datawrapper or Flourish iframe embed code.</div></div>
-            </div>
-            <div class="visualisation-block">
-                <h3>Graduate employment outcomes</h3>
-                <div class="embed-placeholder"><div><strong>Graduate employment visualisation</strong>Replace this placeholder with your Datawrapper or Flourish iframe embed code.</div></div>
-            </div>
-        </section>
+    <!-- UNIVERSITY OF GLASGOW -->
 
-        <!-- OVERALL COMPARISON VISUALISATIONS -->
-        <section class="shared-visuals">
-            <h2>Overall comparison</h2>
-            <p>Use these spaces for visualisations comparing all three universities directly.</p>
-            <div class="visualisation-block">
-                <h3>Entry profile compared with graduate employment</h3>
-                <div class="embed-placeholder"><div><strong>Main comparison chart</strong>Paste your Datawrapper or Flourish iframe embed code here.</div></div>
-            </div>
-            <div class="visualisation-block">
-                <h3>Additional comparison</h3>
-                <div class="embed-placeholder"><div><strong>Additional visualisation</strong>Paste another Datawrapper or Flourish iframe embed code here.</div></div>
-            </div>
-        </section>
+    <section class="university-section" id="glasgow">
 
-        <section class="shared-visuals">
-            <h2>Methodology and limitations</h2>
-            <p>This comparison uses course-level information from the Discover Uni dataset. The tariff figures shown are the published total tariff values, not average UCAS entry points. The professional/managerial employment percentages are drawn from the JOBTYPE data. Reporting periods and response numbers differ between courses, so these figures should be interpreted with care. The measures describe different aspects of student outcomes and do not establish that entry tariff causes a particular employment outcome.</p>
-        </section>
-    </div>
+        <h2>University of Glasgow</h2>
+
+        <p>
+            The Glasgow section presents the course's entry tariff profile alongside the available graduate employment outcomes for 2023–24.
+        </p>
+
+        <div class="visualisation-block">
+            <h3>Entry profile</h3>
+
+            <div class="chart-container">
+                <iframe title="Glasgow Entry Level"
+                        aria-label="Bar Chart"
+                        id="datawrapper-chart-eywjI"
+                        src="https://datawrapper.dwcdn.net/eywjI/1/"
+                        scrolling="no"
+                        height="402"
+                        data-external="1">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="visualisation-block">
+            <h3>Graduate employment outcomes</h3>
+
+            <div class="chart-container">
+                <iframe title="Glasgow Employment Outcomes"
+                        aria-label="Donut Chart"
+                        id="datawrapper-chart-tglyy"
+                        src="https://datawrapper.dwcdn.net/tglyy/1/"
+                        scrolling="no"
+                        height="576"
+                        data-external="1">
+                </iframe>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- UNIVERSITY OF STRATHCLYDE -->
+
+    <section class="university-section" id="strathclyde">
+
+        <h2>University of Strathclyde</h2>
+
+        <p>
+            The Strathclyde section presents the course's entry tariff profile and graduate employment outcomes. The employment figures cover the 2022–24 reporting period.
+        </p>
+
+        <div class="visualisation-block">
+            <h3>Entry profile</h3>
+
+            <div class="chart-container">
+                <iframe title="Strathclyde Entry Point"
+                        aria-label="Bar Chart"
+                        id="datawrapper-chart-WqhzZ"
+                        src="https://datawrapper.dwcdn.net/WqhzZ/2/"
+                        scrolling="no"
+                        height="421"
+                        data-external="1">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="visualisation-block">
+            <h3>Graduate employment outcomes</h3>
+
+            <div class="chart-container">
+                <iframe title="Strathclyde Employment Outcomes"
+                        aria-label="Donut Chart"
+                        id="datawrapper-chart-nphE2"
+                        src="https://datawrapper.dwcdn.net/nphE2/1/"
+                        scrolling="no"
+                        height="576"
+                        data-external="1">
+                </iframe>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- NOTES -->
+
+    <section class="shared-visuals">
+
+        <h2>Notes</h2>
+
+        <p>
+            This comparison uses course-level data from the HESA Discover Uni dataset. Entry profile information comes from the tariff dataset, which records the distribution of students across UCAS tariff point bands. These figures show the reported tariff-band values rather than an average entry tariff.
+        </p>
+
+        <p>
+            Graduate employment information comes from the Employment dataset. This includes the reported proportions of graduates in work, further study, unemployment and other destinations. The employment figures describe graduate destinations at the time covered by the survey; they do not necessarily represent the outcomes of every student who completed the course.
+        </p>
+
+        <p>
+            The reporting periods and survey populations differ between universities. Edinburgh's available employment data did not provide sufficient information for a reliable visualisation, so its employment outcomes have not been included. Strathclyde's employment figures cover 2022–24, while Glasgow's cover 2023–24. These differences should be considered when comparing the results.
+        </p>
+
+        <p>
+            The comparison identifies differences between entry profiles and reported graduate outcomes, but it cannot establish that entry tariff levels cause particular employment outcomes.
+        </p>
+
+    </section>
+
+</div>
 </main>
+
 
 <footer>202214729</footer>
 
-<script>
-// Display all university sections without requiring map-marker selection.
-document.querySelectorAll('.university-section').forEach(section => {
-    section.classList.add('visible');
-});
-</script>
 </body>
 </html>
