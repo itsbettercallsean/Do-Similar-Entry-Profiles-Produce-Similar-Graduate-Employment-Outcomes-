@@ -145,26 +145,8 @@ h1 {
     font-size: 21px;
 }
 
-.visualisation-block iframe {
-    display: block;
-    width: 100%;
-    border: 0;
-}
+/* GENERAL DATAWRAPPER CHARTS */
 
-/* RESPONSIVE DATAWRAPPER CHARTS */
-.employment-chart {
-    width: 100%;
-    max-width: 550px;
-    margin: 0 auto;
-    overflow: hidden;
-}
-
-.employment-chart iframe {
-    width: 100%;
-    height: 450px;
-    border: 0;
-    display: block;
-}
 .chart-container {
     position: relative;
     width: 100%;
@@ -172,10 +154,30 @@ h1 {
 }
 
 .chart-container iframe {
+    display: block;
     width: 100%;
     max-width: 100%;
-    display: block;
     border: 0;
+}
+
+/* SCALED EMPLOYMENT DONUT CHARTS */
+
+.employment-chart {
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+.employment-chart iframe {
+    width: 750px !important;
+    max-width: none !important;
+    height: 576px !important;
+    border: 0;
+    transform: scale(0.70);
+    transform-origin: top center;
+    flex-shrink: 0;
 }
 
 /* NOTES */
@@ -206,6 +208,8 @@ footer {
     font-size: 13px;
 }
 
+/* MOBILE */
+
 @media (max-width: 700px) {
     .opening { padding-top: 28px; }
 
@@ -226,6 +230,14 @@ footer {
 
     .visualisation-block {
         padding: 12px;
+    }
+
+    .employment-chart {
+        height: 380px;
+    }
+
+    .employment-chart iframe {
+        transform: scale(0.60);
     }
 }
 </style>
@@ -326,13 +338,12 @@ footer {
         <div class="visualisation-block">
             <h3>Graduate employment outcomes</h3>
 
-            <div class="chart-container">
+            <div class="chart-container employment-chart">
                 <iframe title="Glasgow Employment Outcomes"
                         aria-label="Donut Chart"
                         id="datawrapper-chart-tglyy"
                         src="https://datawrapper.dwcdn.net/tglyy/1/"
                         scrolling="no"
-                        height="400"
                         data-external="1">
                 </iframe>
             </div>
@@ -369,13 +380,12 @@ footer {
         <div class="visualisation-block">
             <h3>Graduate employment outcomes</h3>
 
-            <div class="chart-container">
+            <div class="chart-container employment-chart">
                 <iframe title="Strathclyde Employment Outcomes"
                         aria-label="Donut Chart"
                         id="datawrapper-chart-nphE2"
                         src="https://datawrapper.dwcdn.net/nphE2/1/"
                         scrolling="no"
-                        height="400"
                         data-external="1">
                 </iframe>
             </div>
